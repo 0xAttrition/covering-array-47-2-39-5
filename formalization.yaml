@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Covering Array CA(47; 2, 39, 5) Establishing CAN(2, 39, 5) <= 47"
+  description: >-
+    A self-contained, zero-Mathlib Lean 4.36.0 formalization proving the existence
+    of a strength-2 covering array CA(47; 2, 39, 5) over a 5-symbol alphabet with
+    47 rows and 39 columns. To our knowledge, this improves the best previously
+    known upper bound on the covering array number CAN(2, 39, 5) from at most 48
+    to at most 47. All 741 column pairs and 18,525 ordered symbol pairs are
+    verified directly inside the Lean kernel via 25-bit bitmask accumulation
+    without native_decide.
+  authors:
+    - "0xAttrition"
+  license: "MIT"
+  responsible_maintainers:
+    - "0xAttrition"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05B15", "05B40"]
+
+sources:
+  - title: "Explicit construction and Lean 4 formalization of CA(47; 2, 39, 5)"
+    authors:
+      - "0xAttrition"
+    type: "original-proof"
+    relationship: "other"
+    note: "Explicit 47 x 39 witness matrix over {0, 1, 2, 3, 4} found by 16-core focused tabu search extending CA(47; 2, 38, 5) by one column, and complete pure Lean 4.36.0 proof first presented in this repository."
+  - title: "Upper bounds for covering arrays by tabu search"
+    authors:
+      - "Kari J. Nurmela"
+    id: "doi:10.1016/s0166-218x(03)00291-9"
+    type: "article"
+    location: "Discrete Applied Mathematics, 138(1-2):143-152 (2004)"
+    relationship: "background"
+    note: "Introduces focused single-cell tabu search for constructing covering arrays."
+  - title: "New bounds for binary covering arrays using simulated annealing"
+    authors:
+      - "Jose Torres-Jimenez"
+      - "Eduardo Rodriguez-Tello"
+    id: "doi:10.1016/j.ins.2011.09.020"
+    type: "article"
+    location: "Information Sciences, 185(1):137-152 (2012)"
+    relationship: "background"
+    note: "Metaheuristic covering array construction and benchmarking methodology."
+  - title: "Randomized Postoptimization of Covering Arrays"
+    authors:
+      - "Peyman Nayeri"
+      - "Charles J. Colbourn"
+      - "Goran Konjevod"
+    id: "doi:10.1007/978-3-642-10217-2_40"
+    type: "article"
+    location: "Lecture Notes in Computer Science (2009)"
+    relationship: "background"
+    note: "Postoptimization and table maintenance for covering array upper bounds."
+  - title: "On the state of strength-three covering arrays"
+    authors:
+      - "M. Chateauneuf"
+      - "D. L. Kreher"
+    id: "doi:10.1002/jcd.10002"
+    type: "article"
+    location: "Journal of Combinatorial Designs, 10(4):217-238 (2002)"
+    relationship: "background"
+    note: "Foundational covering array definitions and upper-bound constructions."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves the existence of a strength-2 covering array CA(47; 2, 39, 5),
+    establishing the upper bound CAN(2, 39, 5) <= 47. Does not prove minimality.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  main_results:
+    - declaration: "CoveringArray.exists_ca_47_2_39_5"
+      file: "CoveringArray.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon"
+      framework: "Antigravity"
+      tool_setup: >-
+        16-core Numba-JIT focused tabu search in Python 3.13 extending the
+        verified CA(47; 2, 38, 5) table array by one column, standalone
+        zero-dependency Python brute-force verification, and agent-authored
+        pure Lean 4.36.0 formalization checked directly by the Lean kernel
+        without native_decide.
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based"
+        hardware: "Local desktop (Ryzen 9 7950X3D, RTX 4090)"
+      prompting_notes: "Autonomous table scouting, column-extension tabu hunt, brute-force verification, and Lean 4 formalization."
+  spend_usd: "subscription-based"
+  notes: >-
+    Pure Lean 4.36.0 proof without Mathlib; all 741 column pairs are verified
+    by kernel reduction of 25-bit bitmask accumulation.
+
+fidelity:
+  divergences: >-
+    None known. Challenge.lean states the theorem directly using the standard
+    combinatorial definition of a strength-2 covering array CA(N; 2, k, v):
+    for every pair of distinct columns and every ordered pair of symbols in
+    Fin 5, some row attains that pair.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent Python brute-force verifier and 3-kernel Comparator check (Lean, nanoda_bin, con-ron)"
+  notes: >-
+    Definitions, axioms, standalone Python brute-force verification, and
+    3-kernel comparator checks (Lean, nanoda_bin, con-ron) were run on the
+    final repository state.
+
+alignment:
+  namespace: "CoveringArray"
+  statements:
+    - source: "Original result: existence of CA(47; 2, 39, 5), establishing CAN(2, 39, 5) <= 47"
+      lean: "CoveringArray.exists_ca_47_2_39_5"
+      module: "CoveringArray"
+      status: "proved"
+      note: "Proved by packing the 47 x 39 witness matrix into 47 row bitvectors in CoveringArray/Data.lean and kernel-verifying 25-bit pair coverage across all 741 column pairs."
+
+acknowledgements: "Lean 4 team, Charles J. Colbourn, Ulrike Groemping, and the chrispbsmolen/ca-tools maintainers."

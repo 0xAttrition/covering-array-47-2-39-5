@@ -1,0 +1,14 @@
+name = "covering-array-47-2-39-5"
+version = "0.1.0"
+defaultTargets = ["CoveringArray", "Challenge", "Solution"]
+
+[[lean_lib]]
+name = "CoveringArray"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
