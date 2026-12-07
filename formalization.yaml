@@ -27,7 +27,14 @@ sources:
       - "0xAttrition"
     type: "original-proof"
     relationship: "other"
-    note: "Explicit 47 x 39 witness matrix over {0, 1, 2, 3, 4} found by 16-core focused tabu search extending CA(47; 2, 38, 5) by one column, and complete pure Lean 4.36.0 proof first presented in this repository."
+    note: "Explicit 47 x 39 witness matrix over {0, 1, 2, 3, 4} found by 16-core focused tabu search extending Oleksii Kukuiev's CA(47; 2, 38, 5) by one column, and complete pure Lean 4.36.0 proof first presented in this repository."
+  - title: "CA(47; 2, 38, 5), submission kukuiev-2026-11-wave3 to the Covering Array Table"
+    authors:
+      - "Oleksii Kukuiev"
+    id: "https://github.com/chrispbsmolen/ca-tools/pull/122"
+    type: "other"
+    relationship: "other"
+    note: "Starting array for the search. Itself extended from Christopher Smolen's CA(46; 2, 36, 5)."
   - title: "Upper bounds for covering arrays by tabu search"
     authors:
       - "Kari J. Nurmela"

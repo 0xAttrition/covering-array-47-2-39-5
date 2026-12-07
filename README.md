@@ -19,7 +19,7 @@ theorem exists_ca_47_2_39_5 :
 ## Array & Verification
 
 - Explicit witness array: [CA_47_2_39_5.txt](CA_47_2_39_5.txt) (47 rows, 39 columns, symbols `0..4`, SHA-256 `f4c49b81deb0c0850730f658ccc396dfc8cdaaf2fa7152d02be660650adc05e6`).
-- Construction: found by 16-core focused tabu search extending the verified `CA(47; 2, 38, 5)` table array by one column.
+- Construction: built from Oleksii Kukuiev's [`CA(47; 2, 38, 5)`](https://github.com/chrispbsmolen/ca-tools/blob/main/submissions/kukuiev-2026-11-wave3/CA_47_2_38_5.txt) (November 2026), which was itself extended from Christopher Smolen's `CA(46; 2, 36, 5)`. A tabu search added one column and changed some cells. 1,560 of the 1,786 cells in the first 38 columns are the same as in Kukuiev's array.
 - Standalone Python brute-force check (all 741 column pairs and 18,525 ordered symbol pairs):
   ```bash
   python3 scripts/verify_ca.py
